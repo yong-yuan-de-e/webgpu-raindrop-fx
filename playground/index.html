@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>WebGPU 雨滴玻璃实验</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="playground">
+      <canvas id="rain-canvas" aria-label="WebGPU 雨滴玻璃效果"></canvas>
+
+      <section class="intro">
+        <p class="eyebrow">WEBGPU REFACTOR · SOURCE PARAMETERS</p>
+        <h1>雨落在玻璃上</h1>
+        <p>主雨滴、凝结微滴和雾化背景均由独立 WebGPU 管线实时合成。</p>
+      </section>
+
+      <aside class="controls" aria-label="雨滴参数">
+        <div class="status-row">
+          <span id="status" class="status">等待初始化</span>
+          <span><strong id="fps">0</strong> FPS</span>
+        </div>
+        <p id="drop-count" class="drop-count">准备雨滴实例…</p>
+
+        <label>
+          <span>雨天预设</span>
+          <select id="weather-preset" aria-label="雨天预设" disabled>
+            <option value="">当前参数 / 手动调整</option>
+          </select>
+        </label>
+
+        <div class="intensity-row">
+          <label>
+            <span>雨量</span>
+            <input id="intensity" type="range" min="0.05" max="10" value="1" step="0.05" />
+          </label>
+          <input id="intensity-value" type="number" aria-label="雨量数值" min="0.05" max="10" value="1" step="0.05" />
+        </div>
+        <label>
+          <span>折射强度</span>
+          <input id="refraction" type="range" min="0.35" max="1.8" value="1" step="0.05" />
+        </label>
+        <label>
+          <span>背景模糊层级</span>
+          <input id="blur" type="range" min="0" max="5" value="3" step="1" />
+        </label>
+        <label class="check-row">
+          <input id="mist" type="checkbox" checked />
+          <span>凝结雾气</span>
+        </label>
+
+        <div class="actions">
+          <button id="pause" type="button">暂停动画</button>
+          <button id="reset" type="button">重新生成</button>
+          <label class="upload">
+            更换背景/视频
+            <input id="background-upload" type="file" accept="image/*,video/*" />
+          </label>
+        </div>
+        <label class="check-row"><input id="inspect-stamp" type="checkbox" />查看主滴偏折图</label>
+        <p id="material-status" class="drop-count">素材：内置照片</p>
+
+        <details>
+          <summary>上游参数基线</summary>
+          <code>spawnSize [60,100] · limit 2000 · gravity 1850<br />droplets 500/s · blur 3 · refract 0.4 + 0.6</code>
+        </details>
+      </aside>
+
+      <section id="stamp-inspector" hidden aria-label="贴图折射对照">
+        <figure><canvas></canvas><figcaption>基础 RG</figcaption></figure>
+        <figure><canvas></canvas><figcaption>径向软 alpha</figcaption></figure>
+        <figure><canvas></canvas><figcaption>偏折图</figcaption></figure>
+        <figure><canvas></canvas><figcaption>最终折射</figcaption></figure>
+        <output>等待主滴</output>
+      </section>
+      <footer>独立实验 · 未接入博客主项目</footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

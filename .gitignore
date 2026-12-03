@@ -1,0 +1,46 @@
+# ── 依赖与构建产物 ──────────────────────────────────────────────
+node_modules/
+dist/
+# GitHub 固定版本依赖直接使用预构建入口及声明。
+!/dist/
+/dist/*
+!/dist/webgpu-raindrop-fx.js
+!/dist/webgpu-raindrop-fx.global.js
+!/dist/types/
+*.tsbuildinfo
+# npm pack 本地产物。
+*.tgz
+# 示例独立安装的依赖锁。
+/examples/with-vite/package-lock.json
+
+# Vite / 开发服务器缓存
+.vite/
+*.local
+
+# ── 日志与临时文件 ──────────────────────────────────────────────
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+*.tmp
+*.bak
+
+# ── 编辑器与系统 ────────────────────────────────────────────────
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ── 环境与密钥（本项目暂无，防患未然）───────────────────────────
+.env
+.env.*
+
+# 本机试验用背景素材
+/playground/assets/img/
+
+# 本机的维护工具、测试资料、历史快照与示例部署输出
+/scripts/
+/tests/
+/.merge-checkpoints/
+/pages-dist/

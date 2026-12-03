@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>RaindropFX 最小接入（浏览器包）</title>
+  <style>
+    body { margin: 0; background: #14171c; color: #dfe6ee; font: 14px/1.6 system-ui, sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 24px; }
+    canvas { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; }
+    .row { display: flex; gap: 12px; align-items: center; margin: 12px 0; flex-wrap: wrap; }
+    #status[data-state="error"] { color: #ff9a8a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>RaindropFX 最小接入（浏览器包）</h1>
+    <p>背景是脚本现场绘制的 Canvas（组件的 canvas 背景源），雨天预设「中雨」。</p>
+    <div class="row">
+      <button id="start" type="button">start</button>
+      <button id="stop" type="button">stop</button>
+      <button id="destroy" type="button">destroy</button>
+      <span id="status">未启动</span>
+    </div>
+    <canvas id="rain-canvas" width="1280" height="720" aria-label="雨滴示例画布"></canvas>
+  </main>
+  <script src="../../dist/webgpu-raindrop-fx.global.js"></script>
+  <script>
+    const canvas = document.querySelector('#rain-canvas')
+    const status = document.querySelector('#status')
+    const show = (message, isError = false) => {
+      status.textContent = message
+      status.dataset.state = isError ? 'error' : 'ok'
+    }
+    const background = document.createElement('canvas')
+    background.width = 1280; background.height = 720
+    const g = background.getContext('2d')
+    const gradient = g.createLinearGradient(0, 0, 160, 720)
+    gradient.addColorStop(0, '#1d2c44'); gradient.addColorStop(0.6, '#43394f'); gradient.addColorStop(1, '#7c5344')
+    g.fillStyle = gradient; g.fillRect(0, 0, 1280, 720)
+    for (const [x, y, r, color] of [[220,160,120,'#d8c8a8'],[640,360,180,'#7a9cc6'],[1020,220,140,'#c69a7a'],[420,560,150,'#9ac6a0']]) {
+      g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill()
+    }
+
+    let rain = null
+    document.querySelector('#start').addEventListener('click', async () => {
+      try {
+        if (!rain) {
+          if (!RaindropFX.isSupported()) { show('当前浏览器没有 WebGPU', true); return }
+          rain = new RaindropFX({ canvas, preset: 'medium', intensity: 1 })
+        }
+        await rain.start()
+        await rain.setBackground({ type: 'canvas', source: background })
+        show(`运行中 · ${rain.renderer.format} · 雨量 ${rain.getUiState().intensity}`)
+      } catch (error) {
+        show(String(error), true)
+      }
+    })
+    document.querySelector('#stop').addEventListener('click', () => {
+      rain?.stop(); show('已暂停（保留画面）')
+    })
+    document.querySelector('#destroy').addEventListener('click', () => {
+      rain?.destroy(); rain = null; show('已销毁')
+    })
+  </script>
+</body>
+</html>

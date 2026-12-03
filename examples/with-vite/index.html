@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RaindropFX × Vite 安装包示例</title>
+  <style>
+    body { margin: 0; background: #14171c; color: #dfe6ee; font: 14px/1.6 system-ui, sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 24px; }
+    canvas { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; }
+    .row { display: flex; gap: 12px; margin: 12px 0; }
+    #status[data-state="error"] { color: #ff9a8a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>RaindropFX × Vite（npm 安装包）</h1>
+    <div class="row">
+      <button id="start" type="button">start</button>
+      <button id="stop" type="button">stop</button>
+      <button id="heavy" type="button">切换大雨</button>
+      <span id="status">未启动</span>
+    </div>
+    <canvas id="rain-canvas" width="1280" height="720" aria-label="雨滴示例画布"></canvas>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雨滴 × CSS / 视频背景联动实验</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./background-lab.css">
+</head>
+<body>
+  <div id="scene" aria-hidden="true"><video id="scene-video" muted loop playsinline></video><div id="ambience"></div></div>
+  <canvas id="rain-canvas" aria-hidden="true"></canvas>
+  <section class="intro">
+    <p class="eyebrow">BACKGROUND LINK EXPERIMENT</p><h1>同一片暮色</h1>
+    <p>背景保留 CSS 渐变；水珠折射由同一组参数生成的纹理。视频帧也可以加入这张纹理。</p>
+    <a href="./">返回原雨滴实验</a>
+  </section>
+  <aside class="controls" aria-label="背景联动实验参数">
+    <div class="status-row"><span id="status" class="status">正在初始化…</span><span id="rate">—</span></div>
+    <label><span>背景来源</span><select id="source"><option value="css">CSS 暮色</option><option value="demo">测试视频</option><option value="file">本地视频</option></select></label>
+    <label class="upload">选择本地视频<input id="video-file" type="file" accept="video/*"></label>
+    <p id="video-status" class="hint">测试视频在本机生成；本地文件不会上传。</p>
+    <label><span>背景合成</span><select id="backend"><option value="gpu">GPU（默认）</option><option value="cpu">CPU（对照）</option></select></label>
+    <label><span>纹理更新</span><select id="interval"><option value="0">实时</option><option value="100">每 100 ms</option><option value="500">每 500 ms</option></select></label>
+    <label><span>氛围浓度</span><input id="opacity" type="range" min="0" max="1" step="0.01" value="0.85"></label>
+    <label><span>渐变角度</span><input id="angle" type="range" min="0" max="360" step="1" value="120"></label>
+    <div class="colors">
+      <label>底色<input id="base" type="color" value="#bfc5ce"></label>
+      <label>暖光<input id="warm" type="color" value="#ffab79"></label>
+      <label>中部<input id="sand" type="color" value="#ead7b0"></label>
+      <label>暮色<input id="twilight" type="color" value="#575377"></label>
+    </div>
+    <label><span>折射</span><input id="refraction" type="range" min="0" max="2" step="0.05" value="0.6"></label>
+    <label><span>水珠内模糊</span><input id="blur" type="range" min="0" max="5" step="1" value="0"></label>
+    <label class="check-row"><input id="animate" type="checkbox" checked>缓慢变化 CSS 氛围</label>
+    <label class="check-row"><input id="freeze" type="checkbox">冻结折射纹理（观察水珠内外差异）</label>
+    <label class="check-row"><input id="hide-rain" type="checkbox">隐藏雨层（检查 CSS 原背景）</label>
+    <label class="check-row"><input id="mist" type="checkbox">雾气（最高 35%）</label>
+    <div class="actions"><button id="pause">暂停动画</button><button id="reset">清空雨滴</button><button id="verify-background">验证 GPU 颜色/裁切</button></div>
+    <p id="verification" class="hint"></p>
+    <p id="metrics" class="hint"></p>
+    <details><summary>实验边界</summary>
+      <p>此页复现指定渐变参数，不截取 DOM。颜色、120° 角度与 0 / 60 / 100% 色标可同步；不复现任意 CSS 滤镜或元素。</p>
+      <p>500 ms 会让水珠内的画面滞后。测试视频用于看移动轮廓；切换本地视频后还受浏览器视频解码和呈现时序影响。</p>
+    </details>
+  </aside>
+  <script type="module" src="./background-lab.ts"></script>
+</body>
+</html>
+

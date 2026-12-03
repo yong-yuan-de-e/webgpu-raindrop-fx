@@ -1,0 +1,53 @@
+{
+  "name": "webgpu-raindrop-fx",
+  "version": "0.2.4",
+  "description": "WebGPU 雨天玻璃背景组件，支持图片、实时视频和透明画布。",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "./dist/webgpu-raindrop-fx.js",
+  "module": "./dist/webgpu-raindrop-fx.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/webgpu-raindrop-fx.js"
+    },
+    "./browser": "./dist/webgpu-raindrop-fx.global.js"
+  },
+  "files": [
+    "dist/webgpu-raindrop-fx.js",
+    "dist/webgpu-raindrop-fx.global.js",
+    "dist/types",
+    "docs/参数清单.md",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-LICENSE.txt"
+  ],
+  "dependencies": {},
+  "peerDependencies": {
+    "@webgpu/types": "^0.1.74"
+  },
+  "peerDependenciesMeta": {
+    "@webgpu/types": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@webgpu/types": "^0.1.74",
+    "typescript": "^7.0.2",
+    "vite": "^7.1.7"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.build.json && vite build --config vite.config.build.js",
+    "check": "npm run typecheck",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yong-yuan-de-e/webgpu-raindrop-fx.git"
+  },
+  "homepage": "https://github.com/yong-yuan-de-e/webgpu-raindrop-fx#readme"
+}
